@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delfts Bleau Spraywall</title>
+<script type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+  :root { --bg:#f4f3ef; --fg:#1d1d1b; --muted:#6b6a65; --accent:#2a5bd7; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#161616; --fg:#eeece6; --muted:#9a9890; --accent:#8fb0ff; } }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--fg); font:15px/1.4 system-ui,-apple-system,sans-serif; }
+  header { padding:14px 16px 6px; display:flex; flex-wrap:wrap; gap:6px 16px; align-items:baseline; }
+  h1 { font-size:18px; margin:0; }
+  header p { margin:0; color:var(--muted); font-size:13px; }
+  nav { margin-left:auto; display:flex; gap:12px; font-size:14px; }
+  a { color:var(--accent); }
+  model-viewer { width:100%; height:calc(100vh - 70px); height:calc(100dvh - 70px); background:var(--bg); --poster-color:transparent; }
+  .bar { position:absolute; left:50%; bottom:16px; transform:translateX(-50%); display:flex; gap:8px; }
+  .bar button { border:0; border-radius:999px; padding:8px 14px; background:rgba(0,0,0,.65); color:#fff; font:inherit; font-size:13px; cursor:pointer; }
+  .progress { position:absolute; left:0; top:0; height:3px; background:var(--accent); width:0; transition:width .2s; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Delfts Bleau Spraywall</h1>
+  <p>3D scan from 41 photos · drag to rotate, pinch or scroll to zoom</p>
+  <nav><a href="wall-unfolded.jpg">Flat image</a></nav>
+</header>
+<model-viewer id="mv" src="wall.glb" alt="3D scan of the Delfts Bleau spraywall"
+  camera-controls touch-action="pan-y" camera-orbit="0deg 80deg 105%" field-of-view="35deg"
+  min-camera-orbit="-80deg 20deg auto" max-camera-orbit="80deg 160deg auto"
+  interaction-prompt="none" exposure="1" shadow-intensity="0" environment-image="neutral">
+  <div class="progress" slot="progress-bar" id="pb"></div>
+  <div class="bar">
+    <button data-o="0deg 80deg 105%">Front</button>
+    <button data-o="-55deg 80deg 105%">Left</button>
+    <button data-o="55deg 80deg 105%">Right</button>
+    <button data-o="0deg 115deg 105%">From below</button>
+  </div>
+</model-viewer>
+<script>
+  const mv=document.getElementById('mv'), pb=document.getElementById('pb');
+  mv.addEventListener('progress',e=>{ pb.style.width=(e.detail.totalProgress*100)+'%'; if(e.detail.totalProgress===1) setTimeout(()=>pb.style.display='none',300); });
+  document.querySelectorAll('.bar button').forEach(b=>b.onclick=()=>{ mv.cameraOrbit=b.dataset.o; mv.cameraTarget='auto'; });
+</script>
+</body>
+</html>
